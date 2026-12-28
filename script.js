@@ -12,3 +12,31 @@ if (menuButton && nav) {
 }
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+// Click-to-preview for service photos
+const imagePreview = document.getElementById('imagePreview');
+if (imagePreview) {
+  const previewImage = imagePreview.querySelector('img');
+  const previewCaption = imagePreview.querySelector('p');
+  const closePreview = () => {
+    imagePreview.classList.remove('open');
+    imagePreview.setAttribute('aria-hidden', 'true');
+    previewImage.src = '';
+  };
+  document.querySelectorAll('.service-photo').forEach(button => {
+    button.addEventListener('click', () => {
+      previewImage.src = button.dataset.previewSrc;
+      previewImage.alt = button.dataset.previewAlt || '';
+      previewCaption.textContent = button.dataset.previewAlt || '';
+      imagePreview.classList.add('open');
+      imagePreview.setAttribute('aria-hidden', 'false');
+    });
+  });
+  imagePreview.querySelector('.image-preview-close').addEventListener('click', closePreview);
+  imagePreview.addEventListener('click', event => {
+    if (event.target === imagePreview) closePreview();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closePreview();
+  });
+}
