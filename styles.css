@@ -71,3 +71,12 @@ body{background:#171a1d;color:#fff}
 @keyframes logoReveal{from{opacity:0;transform:translateY(18px) scale(.96);filter:drop-shadow(0 0 0 rgba(0,0,0,0))}to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}}
 @media(max-width:600px){.loader-logo{width:88vw;max-height:42vh}.loader-content{gap:20px}}
 @media(prefers-reduced-motion:reduce){.loader-content,.loader-logo,.loader-caption,.loader-rule span{animation:none!important}.loader-logo{opacity:1;transform:none}}
+
+
+/* Original LPJ logo in the top-left site navigation */
+.header .header-brand-logo{display:flex;align-items:center;width:116px;height:76px;flex:0 0 auto;overflow:hidden}
+.header .header-brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.header .header-brand-logo{width:94px;height:64px}}
+/* Slightly smaller entrance logo for a cleaner cinematic composition */
+.loader-logo{width:min(410px,68vw);max-height:42vh}
+@media(max-width:600px){.loader-logo{width:74vw;max-height:36vh}}
