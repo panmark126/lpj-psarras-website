@@ -57,3 +57,17 @@ body{background:#171a1d;color:#fff}
 @keyframes loaderSweep{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @keyframes loaderPulse{0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.site-loader,.loader-brand,.loader-rule span,.loader-caption{animation:none!important;transition:none}.loader-rule span{width:100%}}
+
+
+/* Cinematic LPJ intro with the original company logo */
+.site-loader{isolation:isolate;overflow:hidden;background:#101214}
+.loader-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.43;filter:contrast(1.08) saturate(.82);z-index:-2}
+.loader-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,14,.82),rgba(10,12,14,.48),rgba(10,12,14,.82)),linear-gradient(0deg,rgba(10,12,14,.7),rgba(10,12,14,.28));z-index:-1}
+.loader-content{width:min(650px,86vw);display:flex;flex-direction:column;align-items:center;gap:25px;animation:loaderRise .85s cubic-bezier(.2,.8,.2,1) .45s both}
+.loader-logo{display:block;width:min(560px,82vw);max-height:53vh;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55));animation:logoReveal 1.15s cubic-bezier(.2,.8,.2,1) .5s both}
+.loader-rule{width:min(260px,56vw);height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.loader-rule span{display:block;width:40%;height:100%;background:#f3ad18;box-shadow:0 0 16px rgba(243,173,24,.75);animation:loaderSweep 1.15s ease-in-out infinite}
+.loader-caption{font:700 9px var(--body);letter-spacing:2.5px;color:#f0f0ec;text-shadow:0 2px 8px #000;animation:loaderPulse 1.5s ease-in-out infinite}
+@keyframes logoReveal{from{opacity:0;transform:translateY(18px) scale(.96);filter:drop-shadow(0 0 0 rgba(0,0,0,0))}to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}}
+@media(max-width:600px){.loader-logo{width:88vw;max-height:42vh}.loader-content{gap:20px}}
+@media(prefers-reduced-motion:reduce){.loader-content,.loader-logo,.loader-caption,.loader-rule span{animation:none!important}.loader-logo{opacity:1;transform:none}}
