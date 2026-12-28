@@ -23,7 +23,7 @@ if (imagePreview) {
     imagePreview.setAttribute('aria-hidden', 'true');
     previewImage.src = '';
   };
-  document.querySelectorAll('.service-photo').forEach(button => {
+  document.querySelectorAll('.service-photo, .project-photo').forEach(button => {
     button.addEventListener('click', () => {
       previewImage.src = button.dataset.previewSrc;
       previewImage.alt = button.dataset.previewAlt || '';
