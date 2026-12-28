@@ -16,3 +16,13 @@ body{background:#22272b;color:#f1f0eb}
 .service-card p{color:#c0c6c7}
 .service-card>a{color:#f1f0eb}
 .project-section .section-head>p{color:#b5bcbd}
+
+
+/* Match every plain section to the exact charcoal used by "Η εταιρεία" */
+body{background:#171a1d;color:#fff}
+.section,.project-section{background:#171a1d;color:#fff}
+.service-card,.service-card:hover{background:#171a1d;color:#fff}
+.service-grid{border-color:rgba(255,255,255,.16)}
+.service-card{border-color:rgba(255,255,255,.16)}
+.section-head>p,.service-card p,.project-section .section-head>p{color:#b5bcbd}
+.section .eyebrow.dark,.project-section .eyebrow.dark{color:#c3c8c8}
