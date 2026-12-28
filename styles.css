@@ -40,3 +40,20 @@ body{background:#171a1d;color:#fff}
 .image-preview-close{position:absolute;top:20px;right:28px;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:#171a1d;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 @media(max-width:700px){.service-card{min-height:390px}.service-photo{height:100px}.service-card h3{margin-top:17px}}
 @media(max-width:390px){.service-card{min-height:350px}.service-photo{height:125px}}
+
+
+/* LPJ branded entrance loader */
+.site-loader{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;background:#171a1d;color:#fff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-brand{display:flex;align-items:center;gap:13px;animation:loaderRise .8s cubic-bezier(.2,.8,.2,1) both}
+.loader-mark{font:800 76px/.8 var(--display);letter-spacing:-3px;color:#fff}
+.loader-mark span{color:var(--accent)}
+.loader-name{font:700 14px var(--body);letter-spacing:1.6px}
+.loader-name small{display:block;margin-top:7px;color:#9da5a7;font:600 8px var(--body);letter-spacing:2px}
+.loader-rule{width:min(230px,55vw);height:2px;background:rgba(255,255,255,.13);overflow:hidden}
+.loader-rule span{display:block;width:42%;height:100%;background:var(--accent);box-shadow:0 0 15px rgba(243,173,24,.6);animation:loaderSweep 1.15s ease-in-out infinite}
+.loader-caption{font:700 9px var(--body);letter-spacing:2.5px;color:#aeb6b8;animation:loaderPulse 1.5s ease-in-out infinite}
+@keyframes loaderRise{from{opacity:0;transform:translateY(14px);letter-spacing:2px}to{opacity:1;transform:translateY(0)}}
+@keyframes loaderSweep{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes loaderPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-loader,.loader-brand,.loader-rule span,.loader-caption{animation:none!important;transition:none}.loader-rule span{width:100%}}
