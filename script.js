@@ -52,9 +52,9 @@ if (siteLoader) {
     window.setTimeout(() => {
       siteLoader.classList.add('is-hidden');
       window.setTimeout(() => siteLoader.remove(), 750);
-    }, 650);
+    }, 2200);
   };
   if (document.readyState === 'complete') dismissLoader();
   else window.addEventListener('load', dismissLoader, { once: true });
-  window.setTimeout(dismissLoader, 4500);
+  window.setTimeout(dismissLoader, 6000);
 }
