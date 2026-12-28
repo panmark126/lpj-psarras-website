@@ -80,3 +80,18 @@ body{background:#171a1d;color:#fff}
 /* Slightly smaller entrance logo for a cleaner cinematic composition */
 .loader-logo{width:min(410px,68vw);max-height:42vh}
 @media(max-width:600px){.loader-logo{width:74vw;max-height:36vh}}
+
+
+/* Premium projects gallery */
+.project-gallery-premium{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:12px}
+.project-gallery-premium .project-tile{position:relative;min-height:0;margin:0;overflow:hidden;background:#252a2e;border:1px solid rgba(255,255,255,.12)}
+.project-gallery-premium .project-featured{grid-column:span 2;grid-row:span 2}
+.project-gallery-premium .project-tall{grid-row:span 2}
+.project-gallery-premium .project-photo{display:block;width:100%;height:100%;min-height:0;padding:0;border:0;background:transparent;cursor:zoom-in;overflow:hidden}
+.project-gallery-premium .project-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .55s ease,filter .35s ease;filter:saturate(.9)}
+.project-gallery-premium .project-tile:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.project-gallery-premium figcaption{position:absolute;left:0;right:0;bottom:0;padding:42px 17px 15px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:10px;font-weight:700;letter-spacing:1.1px;pointer-events:none}
+.project-gallery-premium figcaption span{color:var(--accent);margin-right:10px}
+@media(max-width:900px){.project-gallery-premium{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:175px}}
+@media(max-width:700px){.project-gallery-premium{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:155px;gap:9px}.project-gallery-premium .project-featured{grid-column:span 2;grid-row:span 2}.project-gallery-premium .project-tall{grid-row:span 2}}
+@media(max-width:390px){.project-gallery-premium{grid-auto-rows:130px}}
