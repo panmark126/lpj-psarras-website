@@ -40,3 +40,21 @@ if (imagePreview) {
     if (event.key === 'Escape') closePreview();
   });
 }
+
+
+/* Branded entrance animation: dismiss after the page is ready */
+const siteLoader = document.getElementById('siteLoader');
+if (siteLoader) {
+  let loaderDismissed = false;
+  const dismissLoader = () => {
+    if (loaderDismissed) return;
+    loaderDismissed = true;
+    window.setTimeout(() => {
+      siteLoader.classList.add('is-hidden');
+      window.setTimeout(() => siteLoader.remove(), 750);
+    }, 650);
+  };
+  if (document.readyState === 'complete') dismissLoader();
+  else window.addEventListener('load', dismissLoader, { once: true });
+  window.setTimeout(dismissLoader, 4500);
+}
